@@ -14,14 +14,16 @@
 
 ---
 
-## 二、覆盖范围与关键原版贴图路径（65 种方块）
+## 二、覆盖范围与精确 3.10 原版贴图路径（65 种方块）
 
-| 品类 | 数量 | 代表方块与关键贴图文件名（`textures/blocks/`） |
+以下文件名均按网易基岩版 `3.10` 原版 `terrain_texture.json` 实际路径核对：
+
+| 品类 | 数量 | 代表方块与实际贴图文件名（`textures/blocks/`） |
 | :--- | :---: | :--- |
-| **木质 / 下界砖栅栏** | 13 | `planks_oak.png`、`planks_spruce.png`、`planks_birch.png`、`planks_jungle.png`、`planks_acacia.png`、`planks_big_oak.png`、`mangrove_planks.png`、`cherry_planks.png`、`pale_oak_planks.png`、`crimson_planks.png`、`warped_planks.png`、`nether_brick.png`；注意：**竹栅栏使用 `bamboo_planks.png`**（非含大面积透明通道的 `bamboo_fence.png`） |
+| **木质 / 下界砖栅栏** | 13 | `planks_oak.png`、`planks_spruce.png`、`planks_birch.png`、`planks_jungle.png`、`planks_acacia.png`、`planks_big_oak.png`、`mangrove_planks.png`、`cherry_planks.png`、`pale_oak_planks.png`、`huge_fungus/crimson_planks.png`、`huge_fungus/warped_planks.png`、`nether_brick.png`；注意：**竹栅栏使用 `bamboo_planks.png`**（非含大面积透明通道的 `bamboo_fence.png`） |
 | **透明 / 16 色玻璃板** | 17 | 主面：`glass.png`、`glass_<color>.png`；顶边/横截面：`glass_pane_top.png`、`glass_pane_top_<color>.png`（如 `glass_pane_top_red.png`） |
-| **铁 / 铜栏杆** | 9 | `iron_bars.png`，以及 8 种铜栏杆（含普通/斑驳/锈蚀/氧化及其涂蜡对应贴图） |
-| **石墙** | 26 | `cobblestone.png`（圆石墙使用 `cobblestone`）、`mossy_cobblestone.png`、`stonebrick.png`、`cobbled_deepslate.png`、`deepslate_bricks.png`、`blackstone.png`、`tuff_bricks.png`、`resin_bricks.png` 等 |
+| **铁 / 铜栏杆** | 9 | `iron_bars.png`、`copper_bars.png`、`exposed_copper_bars.png`、`weathered_copper_bars.png`、`oxidized_copper_bars.png`（4 种涂蜡铜栏杆复用对应未涂蜡贴图） |
+| **石墙** | 26 | `cobblestone.png`、`cobblestone_mossy.png`、`stone_granite.png`、`stone_diorite.png`、`stone_andesite.png`、`sandstone_normal.png`、`red_sandstone_normal.png`、`brick.png`、`stonebrick.png`、`stonebrick_mossy.png`、`nether_brick.png`、`red_nether_brick.png`、`end_bricks.png`、`prismarine_rough.png`、`blackstone.png`、`deepslate/cobbled_deepslate.png`、`deepslate/deepslate_bricks.png`、`tuff_bricks.png`、`resin_bricks.png` 等 |
 
 ---
 
@@ -39,10 +41,10 @@
 
 ## 四、使用模板测试与校验
 
-1. 复制 `templates/texture_pack_override/` 作为你的材质包骨架。
+1. 复制 `templates/texture_pack_override/` 作为你的材质包骨架（`README_OVERRIDE_LAYOUT.txt` 位于模板根目录，请勿将非贴图说明文件放入 `textures/blocks/`）。
 2. 用真实随机 UUIDv4 替换 `manifest.json` 中的 `<REPLACE_WITH_NEW_UUIDV4_HEADER>` 与 `<REPLACE_WITH_NEW_UUIDV4_MODULE>`（可使用 `python -c "import uuid; print(uuid.uuid4())"` 生成）。
 3. 将修改后的 `.png` 放入 `textures/blocks/`。
-4. 运行内置校验器检查路径、UUIDv4、JSON 格式与 `<= 64×64` 尺寸限制：
+4. 运行内置校验器检查路径、UUIDv4、JSON/JSONC 格式与 `<= 64×64` 尺寸限制：
    ```bash
    python -X utf8 tools/validate_adapter.py --target "你的材质包目录"
    ```
