@@ -100,7 +100,7 @@ class MyModServerSystem(ServerSystem):
   - `vanilla_id` (`str`): 原始方块 ID，如 `"mymod:ebony_fence"`
   - `category` (`str`): 品类，必须为 `"fence"`、`"pane"`、`"bars"`、`"wall"` 之一
   - `material_group` (`str`): 材质隔离组，如 `"wood"`、`"nether_brick"`、`"glass_pane"`、`"metal_bars"`、`"stone_wall"` 或自定义组名
-  - `variants` (`dict`): 必须包含 `"diag1"`, `"diag2l"`, `"diag2i"`, `"diag3"`, `"diag4"` 五个非空字符串键；推荐同时提供 `"diag0"`、`"diag0_iso..diag4_iso"`（及石墙 `"diag0_flat"`、`"*_tall"`）以启用 v1.5.0 无缝正交衔接、空心三角形与双层无缝叠高特性
+  - `variants` (`dict`): 必须包含 `"diag1"`, `"diag2l"`, `"diag2i"`, `"diag3"`, `"diag4"` 五个非空字符串键；推荐同时提供 `"diag0"`、`"diag0_iso..diag4_iso"`（及石墙 `"diag0_flat"`、`"*_tall"`、`"diag2i_post_tall"`）以启用 v1.5.0 无缝正交衔接、空心三角形与双层无缝叠高特性。玻璃板可选提供同类无缝带框扩展后缀（`diag0_b1..b4`、`diag1..4_b*`、`diag1_db`、`diag2i_db1`、`diag2i_db2`），未提供时自动回退至基础 `diag*` 变体
 - **返回值**：`tuple(bool, str)`
   - 成功：`(True, "OK")`
   - 失败：`(False, err_code)`，错误码包括 `"ERR_INVALID_ARGS"`、`"ERR_INVALID_CATEGORY"`、`"ERR_MISSING_VARIANTS"`、`"ERR_ALREADY_REGISTERED"`
